@@ -12,6 +12,9 @@ import { companies, type WorkProject } from '@/data/work-projects';
 // edges and back, which reads as the tab flickering.
 const SLIDE = { duration: 0.35, ease: [0.22, 1, 0.36, 1] } as const;
 
+const GRID =
+	'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3';
+
 const CARD =
 	'h-full rounded-2xl border border-primary dark:border-dark-card-border bg-primary-lightest dark:bg-gradient-to-b dark:from-dark-card dark:to-dark-card-dark p-4 sm:p-5 flex flex-col gap-2 transition-colors duration-300';
 
@@ -173,27 +176,46 @@ export const WorkSection = () => {
 				})}
 			</motion.div>
 
-			<div
-				id="work-panel"
-				role="tabpanel"
-				aria-labelledby={`work-tab-${company.id}`}
-				className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"
-			>
-				{/* popLayout lifts the leaving company's cards out of flow, so the
-				    new set takes the grid at once instead of waiting below them. */}
-				<AnimatePresence mode="popLayout">
-					{company.projects.map((project, index) => (
-						<motion.div
-							key={`${company.id}-${project.title}`}
-							className="h-full"
-							variants={card}
-							custom={index}
-							exit={leave}
-						>
-							<WorkCard project={project} />
-						</motion.div>
-					))}
-				</AnimatePresence>
+			{/* Every company's cards share one grid cell. The ones not shown are
+			    invisible and inert and only hold the height, so the cell is always as
+			    tall as the longest list and switching tabs never moves the page below. */}
+			<div className="grid">
+				{companies.map(({ id, projects }) => (
+					<div
+						key={id}
+						aria-hidden="true"
+						inert
+						className={`invisible [grid-area:1/1] ${GRID}`}
+					>
+						{projects.map(project => (
+							<div key={project.title} className="h-full">
+								<WorkCard project={project} />
+							</div>
+						))}
+					</div>
+				))}
+				<div
+					id="work-panel"
+					role="tabpanel"
+					aria-labelledby={`work-tab-${company.id}`}
+					className={`relative self-start [grid-area:1/1] ${GRID}`}
+				>
+					{/* popLayout lifts the leaving company's cards out of flow, so the
+					    new set takes the grid at once instead of waiting below them. */}
+					<AnimatePresence mode="popLayout">
+						{company.projects.map((project, index) => (
+							<motion.div
+								key={`${company.id}-${project.title}`}
+								className="h-full"
+								variants={card}
+								custom={index}
+								exit={leave}
+							>
+								<WorkCard project={project} />
+							</motion.div>
+						))}
+					</AnimatePresence>
+				</div>
 			</div>
 		</motion.div>
 	);
