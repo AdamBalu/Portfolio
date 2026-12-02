@@ -18,6 +18,7 @@ import { MyTimeline } from '@/components/timeline/my-timeline';
 import { MotionProvider } from '@/components/common/motion-provider';
 import { CurrentStack } from '@/components/my-skills/current-stack';
 import { RevealSequenceProvider } from '@/components/my-skills/reveal-sequence';
+import { WorkSection } from '@/components/work/work-section';
 
 const Page = async () => (
 	<>
@@ -65,7 +66,7 @@ const Page = async () => (
 					</div>
 				</div>
 			</div>
-			<div className="justify-center items-center h-[calc(100vh-152px)] min-h-[1000px] mb-[calc(40vh)] hidden min-[1280px]:flex">
+			<div className="justify-center items-center h-[calc(100vh-152px)] min-h-[1000px] mb-16 hidden min-[1280px]:flex">
 				<MotionProvider>
 					<ProjectGrid />
 				</MotionProvider>
@@ -76,6 +77,12 @@ const Page = async () => (
 					<ProjectGridSmall />
 				</MotionProvider>
 			</div>
+
+			<section id="work" className="scroll-m-16 md:scroll-m-32 mt-10">
+				<MotionProvider>
+					<WorkSection />
+				</MotionProvider>
+			</section>
 
 			<div
 				id="timeline"

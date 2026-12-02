@@ -9,6 +9,10 @@ export const NavigationItems: NavigationItem[] = [
 		imgSrc: 'cottage'
 	},
 	{
+		href: 'work',
+		imgSrc: 'work'
+	},
+	{
 		href: 'timeline',
 		imgSrc: 'timeline'
 	},

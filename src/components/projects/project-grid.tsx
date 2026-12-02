@@ -123,6 +123,7 @@ export const ProjectGrid = () => {
 												imgSrc={project.imgSrc}
 												imgWidth={project.imgWidth}
 												url={project.url}
+												storeUrl={project.storeUrl}
 											/>
 										</motion.div>
 									))}
