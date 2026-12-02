@@ -6,8 +6,6 @@ export type WorkProject = {
 	tech: string[];
 	/** Only for projects with a public page; most client work has none. */
 	url?: string;
-	/** A case study: the card spans the whole row and lists these. */
-	highlights?: string[];
 };
 
 export type Company = {
@@ -147,23 +145,8 @@ export const companies: Company[] = [
 				title: 'CVČ Košice website',
 				meta: 'redesign · launching soon',
 				description:
-					'The leisure centre’s site ran on an old WordPress theme, cluttered over the years and hard to use on a phone, and its staff couldn’t change how they work. I kept WordPress as the place they edit and built a new Astro site in front of it. A custom parser turns the editors’ formatting habits into designed components across about 600 pages, with no change to their workflow.',
-				highlights: [
-					'Club finder over 240+ clubs with age filters, and weekly timetables for each workplace',
-					'Events sorted by what’s happening soonest, with a date-range calendar and category filters',
-					'Paper-collage design with a pop-up diorama hero, a fairy-tale mode and a night mode',
-					'Rebuilds whenever staff save, and uploads only the changed files to the centre’s hosting',
-					'Preview build that frames every layout problem on the page with a fix and a before/after',
-					'Full-text search, WordPress forms in the new design, and old addresses that keep working'
-				],
-				tech: [
-					'Astro',
-					'TypeScript',
-					'WordPress REST API',
-					'GitHub Actions',
-					'PHP',
-					'Pagefind'
-				]
+					'New site for a Košice leisure centre, built in front of its old WordPress so the staff keep editing as before. It turns about 600 messy pages into a clean, phone-friendly design with a club finder and an events calendar.',
+				tech: ['Astro', 'TypeScript', 'WordPress REST API', 'GitHub Actions']
 			}
 		]
 	}

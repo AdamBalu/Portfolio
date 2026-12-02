@@ -13,18 +13,6 @@ const CARD =
 	'h-full rounded-2xl border border-primary dark:border-dark-card-border bg-primary-lightest dark:bg-gradient-to-b dark:from-dark-card dark:to-dark-card-dark p-4 sm:p-5 flex flex-col gap-2 transition-colors duration-300';
 
 const WorkCard = ({ project }: { project: WorkProject }) => {
-	const stack = (
-		<ul className="flex flex-wrap gap-1.5 pt-1">
-			{project.tech.map(tech => (
-				<li
-					key={tech}
-					className="rounded-md border border-primary-shadow/40 dark:border-dark-card-border px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300"
-				>
-					{tech}
-				</li>
-			))}
-		</ul>
-	);
 	const body = (
 		<>
 			{/* The date sits above the title rather than beside it, so a long
@@ -42,34 +30,19 @@ const WorkCard = ({ project }: { project: WorkProject }) => {
 					{project.title}
 				</h3>
 			</div>
-			{project.highlights ? (
-				// A case study takes the whole row: the story and stack on the left,
-				// what it does on the right.
-				<div className="flex-1 grid gap-4 lg:grid-cols-2 lg:gap-8">
-					<div className="flex flex-col gap-3">
-						<p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-							{project.description}
-						</p>
-						{stack}
-					</div>
-					<ul className="flex flex-col gap-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-						{project.highlights.map(highlight => (
-							<li key={highlight} className="flex gap-2">
-								<span
-									aria-hidden="true"
-									className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary-shadow dark:bg-primary-dark"
-								/>
-								{highlight}
-							</li>
-						))}
-					</ul>
-				</div>
-			) : (
-				<p className="flex-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-					{project.description}
-				</p>
-			)}
-			{!project.highlights && stack}
+			<p className="flex-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+				{project.description}
+			</p>
+			<ul className="flex flex-wrap gap-1.5 pt-1">
+				{project.tech.map(tech => (
+					<li
+						key={tech}
+						className="rounded-md border border-primary-shadow/40 dark:border-dark-card-border px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300"
+					>
+						{tech}
+					</li>
+				))}
+			</ul>
 			{project.url && (
 				<span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary-shadow dark:text-primary-dark">
 					Visit the site
@@ -165,11 +138,16 @@ export const WorkSection = () => {
 									className="h-8 w-8 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover bg-white"
 								/>
 							) : (
+								// The icon font's stylesheet loads after Tailwind and sets the glyph
+								// to inline-block, which would beat `flex` on the same element, so the
+								// circle that centres it is a separate wrapper.
 								<span
 									aria-hidden="true"
-									className="material-symbols-outlined flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-primary dark:bg-dark-card-border !text-xl text-slate-800 dark:text-slate-100"
+									className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-primary dark:bg-dark-card-border text-slate-800 dark:text-slate-100"
 								>
-									{icon}
+									<span className="material-symbols-outlined !text-xl">
+										{icon}
+									</span>
 								</span>
 							)}
 							<span className="flex flex-col leading-tight">
@@ -198,7 +176,7 @@ export const WorkSection = () => {
 					{company.projects.map((project, index) => (
 						<motion.div
 							key={`${company.id}-${project.title}`}
-							className={`h-full ${project.highlights ? 'sm:col-span-2 lg:col-span-3 xl:col-span-4' : ''}`}
+							className="h-full"
 							variants={card}
 							custom={index}
 							exit={leave}
