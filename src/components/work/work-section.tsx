@@ -4,10 +4,13 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 
 import { UnderlinedText } from '@/components/common/underlined-text';
+import { useMediaQuery } from '@/components/common/use-media-query';
 import { card, leave, rise } from '@/components/projects/entrance';
 import { companies, type WorkProject } from '@/data/work-projects';
 
-const SLIDE = { type: 'spring', stiffness: 420, damping: 34 } as const;
+// A glide with no overshoot: a bouncing highlight pokes past the tab's
+// edges and back, which reads as the tab flickering.
+const SLIDE = { duration: 0.35, ease: [0.22, 1, 0.36, 1] } as const;
 
 const CARD =
 	'h-full rounded-2xl border border-primary dark:border-dark-card-border bg-primary-lightest dark:bg-gradient-to-b dark:from-dark-card dark:to-dark-card-dark p-4 sm:p-5 flex flex-col gap-2 transition-colors duration-300';
@@ -81,6 +84,8 @@ export const WorkSection = () => {
 	// whileInView, so the cards that mount on a company switch play the
 	// entrance as well.
 	const inView = useInView(root, { once: true, margin: '0px 0px -20% 0px' });
+	// Tabs are pills from the sm breakpoint and rounded squares below it.
+	const pill = useMediaQuery('(min-width: 640px)');
 
 	return (
 		<motion.div
@@ -114,18 +119,22 @@ export const WorkSection = () => {
 							aria-selected={selected}
 							aria-controls="work-panel"
 							onClick={() => setActive(id)}
-							className={`relative isolate flex flex-col sm:flex-row items-center gap-1 sm:gap-3 rounded-2xl sm:rounded-full border p-2 sm:py-1.5 sm:pl-1.5 sm:pr-5 min-w-0 text-center sm:text-left transition-colors duration-300 ${
+							className={`relative isolate flex flex-col sm:flex-row items-center gap-1 sm:gap-3 rounded-2xl sm:rounded-full border border-transparent p-2 sm:py-1.5 sm:pl-1.5 sm:pr-5 min-w-0 text-center sm:text-left transition-colors duration-300 ${
 								selected
-									? 'border-primary-shadow dark:border-dark-card-border'
-									: 'border-transparent hover:bg-primary-lightest/70 dark:hover:bg-dark-card/60'
+									? ''
+									: 'hover:bg-primary-lightest/70 dark:hover:bg-dark-card/60'
 							}`}
 						>
 							{/* One highlight shared by all tabs, so it slides across on a
-							    switch instead of blinking from one to the other. */}
+							    switch instead of blinking from one to the other. The border
+							    is part of it, so fill and outline always move together, and
+							    the radius is a style value so Framer keeps the corners
+							    round while the highlight stretches between tab widths. */}
 							{selected && (
 								<motion.span
 									layoutId="work-tab-highlight"
-									className="absolute inset-0 -z-10 rounded-2xl sm:rounded-full bg-primary-lightest dark:bg-dark-card"
+									className="absolute inset-0 -z-10 border border-primary-shadow dark:border-dark-card-border bg-primary-lightest dark:bg-dark-card"
+									style={{ borderRadius: pill ? 9999 : 16 }}
 									transition={SLIDE}
 								/>
 							)}
