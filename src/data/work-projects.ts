@@ -145,7 +145,7 @@ export const companies: Company[] = [
 				title: 'CVČ Košice website',
 				meta: 'redesign · launching soon',
 				description:
-					'New site for a Košice leisure centre, built in front of its old WordPress so the staff keep editing as before. It turns about 600 messy pages into a clean, phone-friendly design with a club finder and an events calendar.',
+					'New site for a Košice leisure centre, built with Astro for fast, SEO-friendly pages in front of its old WordPress, so the staff keep editing as before. It turns about 600 messy pages into a clean, phone-friendly design with a club finder and an events calendar.',
 				tech: ['Astro', 'TypeScript', 'WordPress REST API', 'GitHub Actions']
 			}
 		]
