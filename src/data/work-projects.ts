@@ -6,14 +6,18 @@ export type WorkProject = {
 	tech: string[];
 	/** Only for projects with a public page; most client work has none. */
 	url?: string;
+	/** A case study: the card spans the whole row and lists these. */
+	highlights?: string[];
 };
 
 export type Company = {
 	id: string;
 	name: string;
 	role: string;
-	years: string;
-	logo: string;
+	years?: string;
+	/** An image, or failing that a Material Symbols icon name. */
+	logo?: string;
+	icon?: string;
 	projects: WorkProject[];
 };
 
@@ -130,6 +134,36 @@ export const companies: Company[] = [
 					'Live train map on OpenLayers. Most of my work went into map rendering and vehicle clustering, deep in effect-heavy React and some C++.',
 				tech: ['React', 'OpenLayers', 'Socket.IO', 'C++'],
 				url: 'https://navsuite.cz/en/navdata-en/'
+			}
+		]
+	},
+	{
+		id: 'freelance',
+		name: 'Freelance',
+		role: 'Client websites',
+		icon: 'handshake',
+		projects: [
+			{
+				title: 'CVČ Košice website',
+				meta: 'redesign · launching soon',
+				description:
+					'The leisure centre’s site ran on an old WordPress theme, cluttered over the years and hard to use on a phone, and its staff couldn’t change how they work. I kept WordPress as the place they edit and built a new Astro site in front of it. A custom parser turns the editors’ formatting habits into designed components across about 600 pages, with no change to their workflow.',
+				highlights: [
+					'Club finder over 240+ clubs with age filters, and weekly timetables for each workplace',
+					'Events sorted by what’s happening soonest, with a date-range calendar and category filters',
+					'Paper-collage design with a pop-up diorama hero, a fairy-tale mode and a night mode',
+					'Rebuilds whenever staff save, and uploads only the changed files to the centre’s hosting',
+					'Preview build that frames every layout problem on the page with a fix and a before/after',
+					'Full-text search, WordPress forms in the new design, and old addresses that keep working'
+				],
+				tech: [
+					'Astro',
+					'TypeScript',
+					'WordPress REST API',
+					'GitHub Actions',
+					'PHP',
+					'Pagefind'
+				]
 			}
 		]
 	}
