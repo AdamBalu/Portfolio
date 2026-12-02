@@ -18,8 +18,13 @@ const WorkCard = ({ project }: { project: WorkProject }) => {
 			{/* The date sits above the title rather than beside it, so a long
 			    title keeps the full card width in the four-column grid. */}
 			<div className="flex flex-col gap-0.5">
-				<span className="text-[11px] sm:text-xs font-mono text-slate-500 dark:text-slate-400">
-					{project.meta}
+				{/* A card without a label keeps an empty line in its place from two
+				    columns up, so titles stay level across a row. */}
+				<span
+					aria-hidden={!project.meta}
+					className={`text-[11px] sm:text-xs font-mono text-slate-500 dark:text-slate-400 ${project.meta ? '' : 'hidden sm:block'}`}
+				>
+					{project.meta ?? '\u00a0'}
 				</span>
 				<h3 className="text-base sm:text-lg font-bold leading-snug text-slate-800 dark:text-slate-200">
 					{project.title}
