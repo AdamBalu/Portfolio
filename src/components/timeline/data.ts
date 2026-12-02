@@ -62,8 +62,8 @@ export const timelineData = [
 	{
 		variant: 'right' as const,
 		date: '2025-2026',
-		heading: 'Working for DevCors',
-		text: "As my career is progressing, I'm looking for ways to improve. And so I ended up in DevCors where I also focus on frontend development, exploring more modern technologies and AI tools. Here we're using the newest, most up-to-date approaches to deliver software quickly and efficiently with high attention to detail from my side.",
+		heading: 'Job at DevCors',
+		text: 'As my career progressed, I was looking for ways to improve. And so I ended up in DevCors, where I also focused on frontend development, exploring more modern technologies and AI tools. There we used the newest, most up-to-date approaches to deliver software quickly and efficiently, with high attention to detail from my side.',
 		imageSrc: '/static/devcors.jpg',
 		imageAlt: 'devcors',
 		imageWidth: 150,
