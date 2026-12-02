@@ -12,8 +12,9 @@ type BigProjectCardProps = {
 	imgSrc: string;
 	imgWidth: number;
 	url: string;
+	storeUrl?: string;
 	borderColor?: string;
-	chipColor?: 'emerald' | 'blue' | 'purple' | 'amber' | 'pink';
+	chipColor?: 'emerald' | 'blue' | 'purple' | 'amber' | 'pink' | 'teal';
 	chipLabels: string[];
 };
 
@@ -23,6 +24,7 @@ export const BigProjectCard = ({
 	imgSrc,
 	imgWidth,
 	url,
+	storeUrl,
 	borderColor = 'border-primary',
 	chipColor = 'emerald',
 	chipLabels
@@ -61,6 +63,25 @@ export const BigProjectCard = ({
 								{label}
 							</Chip>
 						))}
+						{/* The card opens the website; the store listing is its own link,
+						    so its click must not also reach the card. */}
+						{storeUrl && (
+							<a
+								href={storeUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								onClick={event => event.stopPropagation()}
+								className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-white/10 transition-colors"
+							>
+								<Image
+									src="/static/google-play.png"
+									alt=""
+									width={14}
+									height={14}
+								/>
+								Google Play
+							</a>
+						)}
 					</div>
 				</div>
 

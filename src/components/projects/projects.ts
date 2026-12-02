@@ -1,11 +1,13 @@
 type Project = {
 	title: string;
 	description: string;
-	chipColor: 'emerald' | 'blue' | 'purple' | 'amber' | 'pink';
+	chipColor: 'emerald' | 'blue' | 'purple' | 'amber' | 'pink' | 'teal';
 	borderColor?: string;
 	imgSrc: string;
 	imgWidth: number;
 	url: string;
+	/** A store listing shown as a separate link, when the card itself opens the website. */
+	storeUrl?: string;
 	chipLabels: string[];
 };
 
@@ -20,41 +22,46 @@ type SmallProject = {
 
 export const projects: Project[] = [
 	{
+		title: 'BookTheSport',
+		description:
+			'Booking system for sports centres: online booking and payments, passes and QR check-in at reception. Built end to end with my own agentic AI workflow',
+		chipColor: 'teal',
+		borderColor: 'border-teal-200 dark:border-teal-900',
+		chipLabels: [
+			'Fullstack',
+			'Web + mobile',
+			'Online payments',
+			'Built with AI agents'
+		],
+		imgSrc: '/static/bookthesport-logo.svg',
+		imgWidth: 30,
+		url: 'https://bookthesport.com/en/'
+	},
+	{
+		title: 'Fullstack Academy',
+		description:
+			'My own course, from backend and architecture to React and AI agents, with the lessons played as a 3D game',
+		chipColor: 'amber',
+		borderColor: 'border-amber-100 dark:border-amber-900',
+		chipLabels: ['3D game', 'Backend to AI agents', 'English + Slovak'],
+		imgSrc: '/static/fullstack-academy-logo.svg',
+		imgWidth: 30,
+		url: 'https://balus-fullstack-academy.pages.dev/'
+	},
+	{
 		title: 'Detox Rank',
 		description: 'Mobile application for overcoming dopamine addiction',
 		chipColor: 'blue',
 		borderColor: 'border-blue-200 dark:border-blue-900',
 		chipLabels: [
-			'2k+ Downloads',
-			'4,8 star rating',
+			'2,500+ Downloads',
+			'4.7 star rating',
 			'200+ active devices',
 			'Maintained'
 		],
 		imgSrc: '/static/detoxrank-light.svg',
 		imgWidth: 25,
 		url: 'https://play.google.com/store/apps/details?id=com.blaubalu.detoxrank'
-	},
-	{
-		title: 'SnapShow',
-		description:
-			'Social media platform oriented towards concerts and other musical events',
-		chipColor: 'emerald',
-		borderColor: 'border-emerald-200 dark:border-emerald-900',
-		chipLabels: ['Innovative', 'Modern', 'Fullstack', 'Team project'],
-		imgSrc: '/static/snapshow-light.svg',
-		imgWidth: 45,
-		url: 'https://snap-show.vercel.app/'
-	},
-	{
-		title: 'Fancy Driller',
-		description:
-			'Website built to make preparing for exams easier, prettier and especially more fun',
-		chipColor: 'purple',
-		borderColor: 'border-purple-200 dark:border-purple-900',
-		chipLabels: ['Actively used', 'Handy'],
-		imgSrc: '/static/fancydriller-light.svg',
-		imgWidth: 40,
-		url: 'https://fancy-driller.vercel.app/'
 	},
 	{
 		title: 'Choreo',
@@ -65,11 +72,34 @@ export const projects: Project[] = [
 		chipLabels: ['Gamified', '7 languages', 'Installable app', 'Fullstack'],
 		imgSrc: '/static/choreo-logo.svg',
 		imgWidth: 30,
-		url: 'https://thechoreo.vercel.app/'
+		url: 'https://thechoreo.vercel.app/',
+		storeUrl:
+			'https://play.google.com/store/apps/details?id=com.blaubalu.thechoreo'
 	}
 ];
 
 export const smallProjects: SmallProject[] = [
+	{
+		title: 'Fancy Driller',
+		imgSrc: '/static/fancy-driller-logo.svg',
+		imgWidth: 100,
+		chipLabel: 'Exam prep',
+		url: 'https://fancy-driller.vercel.app/'
+	},
+	{
+		title: 'Chore calendar',
+		imgSrc: '/static/chore-calendar-logo.png',
+		imgWidth: 90,
+		chipLabel: 'Task calendar',
+		url: 'https://chorecalendar.vercel.app/'
+	},
+	{
+		title: 'SnapShow',
+		imgSrc: '/static/snapshow-light.svg',
+		imgWidth: 100,
+		chipLabel: 'Team project',
+		url: 'https://snap-show.vercel.app/'
+	},
 	{
 		title: 'MH Shop',
 		imgSrc: '/static/mh-store-logo.svg',
@@ -78,6 +108,17 @@ export const smallProjects: SmallProject[] = [
 		url: 'https://mh-shop.vercel.app/'
 	},
 	{
+		title: 'Fotosandrik',
+		imgSrc: '/static/rings-light.svg',
+		imgWidth: 120,
+		chipLabel: 'Simple design',
+		url: 'https://fotosandrik.sk/'
+	}
+];
+
+/** Shown when the "Other projects" tile in the grid's corner swaps the grid. */
+export const moreProjects: SmallProject[] = [
+	{
 		title: 'My old portfolio',
 		imgSrc: '/static/old-portfolio-logo.svg',
 		imgWidth: 120,
@@ -85,43 +126,11 @@ export const smallProjects: SmallProject[] = [
 		url: 'https://adambalu-colorful.vercel.app'
 	},
 	{
-		title: 'Fotosandrik',
-		imgSrc: '/static/rings-light.svg',
-		imgWidth: 120,
-		chipLabel: 'Simple design',
-		url: 'https://fotosandrik.sk/'
-	},
-	{
-		title: 'Visitjakub Brno',
-		imgSrc: '/static/visitjakub-logo.svg',
-		imgWidth: 100,
-		chipLabel: 'Tourist attraction',
-		url: 'https://visitjakub.cz/'
-	},
-	{
-		title: 'Chore calendar',
-		imgSrc: '/static/chore-calendar-logo.png',
-		imgWidth: 90,
-		chipLabel: 'Task calendar',
-		url: 'https://chorecalendar.vercel.app/'
-	}
-];
-
-/** Shown in the dialog behind the "Other projects" tile in the grid's corner. */
-export const moreProjects: SmallProject[] = [
-	{
 		title: 'BookHub',
 		imgSrc: '/static/bookhub-logo.svg',
 		imgWidth: 100,
 		chipLabel: 'School project',
 		url: 'https://pv179-bookhub.dyn.cloud.e-infra.cz/'
-	},
-	{
-		title: 'NavData',
-		imgSrc: '/static/navdata-logo.svg',
-		imgWidth: 160,
-		chipLabel: 'Train navigation',
-		url: 'https://navsuite.cz/en/navdata-en/'
 	},
 	{
 		title: 'Expedition 33 checklist',

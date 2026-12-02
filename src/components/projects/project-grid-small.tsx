@@ -114,6 +114,7 @@ export const ProjectGridSmall = () => {
 											imgSrc={project.imgSrc}
 											imgWidth={project.imgWidth}
 											url={project.url}
+											storeUrl={project.storeUrl}
 										/>
 									</Reveal>
 								))}
