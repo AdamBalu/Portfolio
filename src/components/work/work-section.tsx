@@ -87,7 +87,7 @@ export const WorkSection = () => {
 			<motion.div variants={rise}>
 				<UnderlinedText
 					text="Where I've worked"
-					subText="client projects from my jobs, mostly on the frontend"
+					subText="client projects from my jobs"
 					className="ml-1 mb-6"
 				/>
 			</motion.div>
