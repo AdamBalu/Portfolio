@@ -27,12 +27,7 @@ export const projects: Project[] = [
 			'Booking system for sports centres: online booking and payments, passes and QR check-in at reception. Built end to end with my own agentic AI workflow',
 		chipColor: 'teal',
 		borderColor: 'border-teal-200 dark:border-teal-900',
-		chipLabels: [
-			'Fullstack',
-			'Web + mobile',
-			'Online payments',
-			'Built with AI agents'
-		],
+		chipLabels: ['Fullstack', 'Web + mobile', 'Built with AI agents'],
 		imgSrc: '/static/bookthesport-logo.svg',
 		imgWidth: 30,
 		url: 'https://bookthesport.com/en/'
@@ -43,7 +38,7 @@ export const projects: Project[] = [
 			'My own course, from backend and architecture to React and AI agents, with the lessons played as a 3D game',
 		chipColor: 'amber',
 		borderColor: 'border-amber-100 dark:border-amber-900',
-		chipLabels: ['3D game', 'Backend to AI agents', 'English + Slovak'],
+		chipLabels: ['3D game', 'Hands-on labs', 'English + Slovak'],
 		imgSrc: '/static/fullstack-academy-logo.svg',
 		imgWidth: 30,
 		url: 'https://balus-fullstack-academy.pages.dev/'
@@ -61,7 +56,9 @@ export const projects: Project[] = [
 		],
 		imgSrc: '/static/detoxrank-light.svg',
 		imgWidth: 25,
-		url: 'https://play.google.com/store/apps/details?id=com.blaubalu.detoxrank'
+		url: 'https://play.google.com/store/apps/details?id=com.blaubalu.detoxrank&hl=en',
+		storeUrl:
+			'https://play.google.com/store/apps/details?id=com.blaubalu.detoxrank&hl=en'
 	},
 	{
 		title: 'Choreo',

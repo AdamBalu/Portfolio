@@ -18,8 +18,13 @@ const WorkCard = ({ project }: { project: WorkProject }) => {
 			{/* The date sits above the title rather than beside it, so a long
 			    title keeps the full card width in the four-column grid. */}
 			<div className="flex flex-col gap-0.5">
-				<span className="text-[11px] sm:text-xs font-mono text-slate-500 dark:text-slate-400">
-					{project.meta}
+				{/* A card without a label keeps an empty line in its place from two
+				    columns up, so titles stay level across a row. */}
+				<span
+					aria-hidden={!project.meta}
+					className={`text-[11px] sm:text-xs font-mono text-slate-500 dark:text-slate-400 ${project.meta ? '' : 'hidden sm:block'}`}
+				>
+					{project.meta ?? '\u00a0'}
 				</span>
 				<h3 className="text-base sm:text-lg font-bold leading-snug text-slate-800 dark:text-slate-200">
 					{project.title}
@@ -95,10 +100,10 @@ export const WorkSection = () => {
 			<motion.div
 				role="tablist"
 				aria-label="Company"
-				className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3 mb-5 sm:mb-6"
+				className="grid grid-cols-3 sm:flex sm:flex-wrap gap-2 sm:gap-3 mb-5 sm:mb-6"
 				variants={rise}
 			>
-				{companies.map(({ id, name, role, years, logo }) => {
+				{companies.map(({ id, name, role, years, logo, icon }) => {
 					const selected = id === active;
 					return (
 						<button
@@ -109,36 +114,49 @@ export const WorkSection = () => {
 							aria-selected={selected}
 							aria-controls="work-panel"
 							onClick={() => setActive(id)}
-							className={`relative isolate flex items-center gap-2 sm:gap-3 rounded-full border py-1.5 pl-1.5 pr-3 sm:pr-5 min-w-0 text-left transition-colors duration-300 ${
+							className={`relative isolate flex flex-col sm:flex-row items-center gap-1 sm:gap-3 rounded-2xl sm:rounded-full border p-2 sm:py-1.5 sm:pl-1.5 sm:pr-5 min-w-0 text-center sm:text-left transition-colors duration-300 ${
 								selected
 									? 'border-primary-shadow dark:border-dark-card-border'
 									: 'border-transparent hover:bg-primary-lightest/70 dark:hover:bg-dark-card/60'
 							}`}
 						>
-							{/* One highlight shared by both tabs, so it slides across on a
+							{/* One highlight shared by all tabs, so it slides across on a
 							    switch instead of blinking from one to the other. */}
 							{selected && (
 								<motion.span
 									layoutId="work-tab-highlight"
-									className="absolute inset-0 -z-10 rounded-full bg-primary-lightest dark:bg-dark-card"
+									className="absolute inset-0 -z-10 rounded-2xl sm:rounded-full bg-primary-lightest dark:bg-dark-card"
 									transition={SLIDE}
 								/>
 							)}
-							<Image
-								src={logo}
-								alt=""
-								width={40}
-								height={40}
-								className="h-8 w-8 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover bg-white"
-							/>
+							{logo ? (
+								<Image
+									src={logo}
+									alt=""
+									width={40}
+									height={40}
+									className="h-8 w-8 sm:h-10 sm:w-10 shrink-0 rounded-full object-cover bg-white"
+								/>
+							) : (
+								// The icon font's stylesheet loads after Tailwind and sets the glyph
+								// to inline-block, which would beat `flex` on the same element, so the
+								// circle that centres it is a separate wrapper.
+								<span
+									aria-hidden="true"
+									className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-primary dark:bg-dark-card-border text-slate-800 dark:text-slate-100"
+								>
+									<span className="material-symbols-outlined !text-xl">
+										{icon}
+									</span>
+								</span>
+							)}
 							<span className="flex flex-col leading-tight">
 								<span className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200">
 									{name}
 								</span>
-								{/* Phones show the years only, so both tabs fit on one row. */}
-								<span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
-									<span className="hidden sm:inline">{role} · </span>
-									{years}
+								{/* Phones show the name only, so all three tabs fit on one row. */}
+								<span className="hidden sm:inline text-xs text-slate-500 dark:text-slate-400">
+									{years ? `${role} · ${years}` : role}
 								</span>
 							</span>
 						</button>

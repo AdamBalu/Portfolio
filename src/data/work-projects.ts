@@ -1,7 +1,7 @@
 export type WorkProject = {
 	title: string;
-	/** When and what kind of work, as on the CV: "2026 · full stack". */
-	meta: string;
+	/** What kind of work it was: "full stack", "solo", "code review". */
+	meta?: string;
 	description: string;
 	tech: string[];
 	/** Only for projects with a public page; most client work has none. */
@@ -12,8 +12,10 @@ export type Company = {
 	id: string;
 	name: string;
 	role: string;
-	years: string;
-	logo: string;
+	years?: string;
+	/** An image, or failing that a Material Symbols icon name. */
+	logo?: string;
+	icon?: string;
 	projects: WorkProject[];
 };
 
@@ -27,49 +29,46 @@ export const companies: Company[] = [
 		projects: [
 			{
 				title: 'DevRoute',
-				meta: '2026 · full stack',
+				meta: 'full stack',
 				description:
 					'Route and tender pricing for hauliers that grew into orders, dispatch and live tracking. Map-first UI that works on phones too.',
 				tech: ['React', 'MUI', 'MapLibre', 'Playwright']
 			},
 			{
 				title: 'Řeptimus',
-				meta: '2026 · web + mobile',
+				meta: 'web + mobile',
 				description:
 					'Dispatch system for sugar-beet haulage. Built the dispatcher web with its live fleet map, and the drivers’ mobile app.',
 				tech: ['React Native', 'Expo', 'MUI', 'Leaflet']
 			},
 			{
 				title: 'Driverbase',
-				meta: '2026 · solo',
+				meta: 'solo',
 				description:
 					'Archive for drivers’ CMR papers: scan intake, timestamp sealing, e-signature checks, Czech full-text search. Spec to app, solo.',
 				tech: ['React', 'TanStack Query', 'Spring Boot']
 			},
 			{
 				title: 'Yardo',
-				meta: '2025 – 26',
 				description:
 					'Container terminal system with a very complex UI. Got to know it inside out, then simplified and improved it: new theme, responsive screens.',
 				tech: ['React', 'Redux Toolkit', 'MUI', 'Playwright']
 			},
 			{
 				title: 'CCC CZ Servis',
-				meta: '2025 – 26',
 				description:
 					'Portal for fuel cards, tolls and invoicing. Main frontend dev: UI foundation, role-based access, onboarding with contract generation.',
 				tech: ['React', 'MUI', 'TanStack Query', 'Zod']
 			},
 			{
 				title: 'Posty',
-				meta: '2026 · solo',
+				meta: 'solo',
 				description:
 					'Shared team mailbox for CCC: assignees, statuses, tags, drafts, mass email and an admin console. Spec to working app in a week.',
 				tech: ['React', 'MUI', 'Tiptap', 'Spring Boot']
 			},
 			{
 				title: 'InnoSped',
-				meta: '2026',
 				description:
 					'Rail freight planning. Built its container registry with inspection history and filters.',
 				tech: ['React', 'Tailwind', 'Radix UI', 'TanStack Query']
@@ -133,6 +132,21 @@ export const companies: Company[] = [
 					'Live train map on OpenLayers. Most of my work went into map rendering and vehicle clustering, deep in effect-heavy React and some C++.',
 				tech: ['React', 'OpenLayers', 'Socket.IO', 'C++'],
 				url: 'https://navsuite.cz/en/navdata-en/'
+			}
+		]
+	},
+	{
+		id: 'freelance',
+		name: 'Freelance',
+		role: 'Client websites',
+		icon: 'handshake',
+		projects: [
+			{
+				title: 'CVČ Košice website',
+				meta: 'redesign · launching soon',
+				description:
+					'New site for a Košice leisure centre, built with Astro for fast, SEO-friendly pages in front of its old WordPress, so the staff keep editing as before. It turns about 600 messy pages into a clean, phone-friendly design with a club finder and an events calendar.',
+				tech: ['Astro', 'TypeScript', 'WordPress REST API', 'GitHub Actions']
 			}
 		]
 	}
