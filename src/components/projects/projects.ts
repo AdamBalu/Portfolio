@@ -123,13 +123,6 @@ export const moreProjects: SmallProject[] = [
 		url: 'https://adambalu-colorful.vercel.app'
 	},
 	{
-		title: 'BookHub',
-		imgSrc: '/static/bookhub-logo.svg',
-		imgWidth: 100,
-		chipLabel: 'School project',
-		url: 'https://pv179-bookhub.dyn.cloud.e-infra.cz/'
-	},
-	{
 		title: 'Expedition 33 checklist',
 		imgSrc: '/static/expedition33-logo.svg',
 		imgWidth: 120,
