@@ -33,15 +33,15 @@ export const projects: Project[] = [
 		url: 'https://bookthesport.com/en/'
 	},
 	{
-		title: 'Fullstack Academy',
+		title: 'Learn By Playing',
 		description:
 			'My own course, from backend and architecture to React and AI agents, with the lessons played as a 3D game',
 		chipColor: 'amber',
 		borderColor: 'border-amber-100 dark:border-amber-900',
 		chipLabels: ['3D game', 'Hands-on labs', 'English + Slovak'],
-		imgSrc: '/static/fullstack-academy-logo.svg',
+		imgSrc: '/static/learn-by-playing-logo.svg',
 		imgWidth: 30,
-		url: 'https://balus-fullstack-academy.pages.dev/'
+		url: 'https://learnbyplaying.com/'
 	},
 	{
 		title: 'Detox Rank',
