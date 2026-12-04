@@ -35,7 +35,7 @@ export const projects: Project[] = [
 	{
 		title: 'Learn By Playing',
 		description:
-			'My own course, from backend and architecture to React and AI agents, with the lessons played as a 3D game',
+			'My own course in AI engineering and frontend, with the lessons played as a 3D game. The backend part is written theory for now',
 		chipColor: 'amber',
 		borderColor: 'border-amber-100 dark:border-amber-900',
 		chipLabels: ['3D game', 'Hands-on labs', 'English + Slovak'],
