@@ -39,7 +39,7 @@ export const projects: Project[] = [
 		chipColor: 'amber',
 		borderColor: 'border-amber-100 dark:border-amber-900',
 		chipLabels: ['3D game', 'Hands-on labs', 'English + Slovak'],
-		imgSrc: '/static/learn-by-playing-logo.svg',
+		imgSrc: '/static/learn-by-playing-logo.png',
 		imgWidth: 30,
 		url: 'https://learnbyplaying.com/'
 	},
