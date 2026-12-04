@@ -22,23 +22,12 @@ type SmallProject = {
 
 export const projects: Project[] = [
 	{
-		title: 'BookTheSport',
-		description:
-			'Booking system for sports centres: online booking and payments, passes and QR check-in at reception. Built end to end with my own agentic AI workflow',
-		chipColor: 'teal',
-		borderColor: 'border-teal-200 dark:border-teal-900',
-		chipLabels: ['Fullstack', 'Web + mobile', 'Built with AI agents'],
-		imgSrc: '/static/bookthesport-logo.svg',
-		imgWidth: 30,
-		url: 'https://bookthesport.com/en/'
-	},
-	{
 		title: 'Learn By Playing',
 		description:
 			'My own course in AI engineering, frontend and backend, with lessons played as a 3D game',
 		chipColor: 'amber',
 		borderColor: 'border-amber-100 dark:border-amber-900',
-		chipLabels: ['3D game', 'Hands-on labs', 'English + Slovak'],
+		chipLabels: ['3D game', 'Hands-on labs', 'Effective learning'],
 		imgSrc: '/static/learn-by-playing-logo.png',
 		imgWidth: 30,
 		url: 'https://learnbyplaying.com/'
@@ -59,6 +48,17 @@ export const projects: Project[] = [
 		url: 'https://play.google.com/store/apps/details?id=com.blaubalu.detoxrank&hl=en',
 		storeUrl:
 			'https://play.google.com/store/apps/details?id=com.blaubalu.detoxrank&hl=en'
+	},
+	{
+		title: 'BookTheSport',
+		description:
+			'Booking system for sports centres: online booking and payments, passes and QR check-in at reception. Built end to end with my own agentic AI workflow',
+		chipColor: 'teal',
+		borderColor: 'border-teal-200 dark:border-teal-900',
+		chipLabels: ['Fullstack', 'Web + mobile', 'Built with AI agents'],
+		imgSrc: '/static/bookthesport-logo.svg',
+		imgWidth: 30,
+		url: 'https://bookthesport.com/en/'
 	},
 	{
 		title: 'Choreo',
