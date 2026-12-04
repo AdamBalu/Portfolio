@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="BlauBalu">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C82FF"/><stop offset="1" stop-color="#2B5CFF"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g transform="translate(212 289.6) scale(1.2931)">
+    <defs>
+      <clipPath id="bb-top"><rect x="-300" y="0" width="900" height="212"/></clipPath>
+      <clipPath id="bb-bot"><rect x="-300" y="212" width="900" height="132"/></clipPath>
+      <mask id="bb-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="264" height="344">
+        <rect x="0" y="0" width="264" height="344" fill="#fff"/>
+        <circle fill="#000" cx="356" cy="212" r="156" clip-path="url(#bb-bot)"/>
+        <circle cx="332" cy="212" r="132" fill="#fff"/>
+      </mask>
+      <mask id="bb-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="264" height="344">
+        <rect x="0" y="0" width="264" height="344" fill="#fff"/>
+        <circle fill="#000" cx="-92" cy="212" r="156" clip-path="url(#bb-top)"/>
+        <circle cx="-68" cy="212" r="132" fill="#fff"/>
+      </mask>
+    </defs>
+    <g color="#FFFFFF">
+      <g mask="url(#bb-m1)"><rect x="0" y="0" width="64" height="212" fill="currentColor"/><circle cx="132" cy="212" r="100" fill="none" stroke="currentColor" stroke-width="64"/></g>
+      <g transform="translate(200 0)"><g mask="url(#bb-m2)"><rect x="0" y="0" width="64" height="212" fill="currentColor"/><circle cx="132" cy="212" r="100" fill="none" stroke="currentColor" stroke-width="64"/></g></g>
+    </g>
+  </g>
+</svg>

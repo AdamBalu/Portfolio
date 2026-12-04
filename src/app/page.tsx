@@ -44,14 +44,31 @@ const Page = async () => (
 							<SocialIcon
 								icon={<GithubFilled />}
 								link="https://github.com/adambalu"
+								label="GitHub"
 							/>
 							<SocialIcon
 								icon={<LinkedinFilled />}
 								link="https://linkedin.com/in/adambalu/"
+								label="LinkedIn"
 							/>
 							<SocialIcon
 								icon={<MailFilled />}
 								link="mailto:blaubalu.dev@gmail.com"
+								label="Email"
+							/>
+							{/* BlauBalu is my company: its logo fills the circle. */}
+							<SocialIcon
+								icon={
+									<Image
+										src="/static/blaubalu-logo.svg"
+										alt=""
+										width={40}
+										height={40}
+										className="h-full w-full rounded-full"
+									/>
+								}
+								link="https://blaubalu.vercel.app"
+								label="BlauBalu, my company"
 							/>
 						</div>
 					</div>
